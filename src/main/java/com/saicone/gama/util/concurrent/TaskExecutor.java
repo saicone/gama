@@ -45,7 +45,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  *
  * @param <T> the cancellable object type
  */
-public interface TaskExecutor<T> extends Executor, Closeable {
+public interface TaskExecutor<T> extends Executor, AutoCloseable {
 
     /**
      * Task executor object that use Java methods to execute tasks.<br>
