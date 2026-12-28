@@ -26,6 +26,11 @@ No usage documentation, only javadocs are provided.
 
 ## Dependency
 
+gama contains the following artifacts:
+
+* `gama` - The main project.
+* `gama-java11` - The main project, plus code made specifically for Java +11.
+
 build.gradle
 
 ```groovy

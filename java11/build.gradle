@@ -1,0 +1,5 @@
+description = 'Gama Java 11'
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 11
+}
