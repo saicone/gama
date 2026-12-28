@@ -1,8 +1,12 @@
+import org.gradle.api.attributes.java.TargetJvmVersion
+
 plugins {
     id 'java'
     id 'idea'
     id 'java-library'
 }
+
+apply from: "$rootDir/gradle/publish-config.gradle"
 
 description = 'Gama'
 
@@ -17,6 +21,14 @@ repositories {
     mavenCentral()
 }
 
+configurations.all {
+    if (canBeResolved) {
+        attributes {
+            attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+        }
+    }
+}
+
 dependencies {
     compileOnly 'org.slf4j:slf4j-api:2.0.18'
     compileOnly 'org.apache.logging.log4j:log4j-core:2.26.1'
@@ -26,18 +38,30 @@ dependencies {
     compileOnly fileTree(dir: 'libs', includes: ['*.jar'])
 }
 
+javadoc {
+    options {
+        links 'https://docs.oracle.com/en/java/javase/11/docs/api/'
+
+        links "https://javadoc.io/doc/org.slf4j/slf4j-api/2.0.18/"
+        links "https://javadoc.io/doc/org.apache.logging.log4j/log4j-core/2.26.1/"
+
+        links "https://javadoc.io/doc/org.jetbrains/annotations/26.0.2/"
+    }
+}
+
 compileJava {
     options.encoding = 'UTF-8'
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
     withSourcesJar()
     withJavadocJar()
 }
 
-apply from: "$rootDir/gradle/publish-config.gradle"
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+}
 
 publishing {
     publications {
