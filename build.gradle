@@ -30,10 +30,10 @@ configurations.all {
 }
 
 dependencies {
-    compileOnly 'org.slf4j:slf4j-api:2.0.18'
+    compileOnly 'org.slf4j:slf4j-api:2.0.20'
     compileOnly 'org.apache.logging.log4j:log4j-core:2.26.1'
 
-    compileOnly 'org.jetbrains:annotations:26.0.2'
+    compileOnly 'org.jetbrains:annotations:26.1.0'
 
     compileOnly fileTree(dir: 'libs', includes: ['*.jar'])
 }
@@ -42,10 +42,10 @@ javadoc {
     options {
         links 'https://docs.oracle.com/en/java/javase/11/docs/api/'
 
-        links "https://javadoc.io/doc/org.slf4j/slf4j-api/2.0.18/"
+        links "https://javadoc.io/doc/org.slf4j/slf4j-api/2.0.20/"
         links "https://javadoc.io/doc/org.apache.logging.log4j/log4j-core/2.26.1/"
 
-        links "https://javadoc.io/doc/org.jetbrains/annotations/26.0.2/"
+        links "https://javadoc.io/doc/org.jetbrains/annotations/26.1.0/"
     }
 }
 
