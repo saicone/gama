@@ -24,7 +24,7 @@ jobs:
       - name: Deploy javadoc to Github repository
         uses: JamesIves/github-pages-deploy-action@v4.7.3
         with:
-          folder: build/docs/all-javadoc
+          folder: build/docs/javadoc
           ssh-key: ${{ secrets.JAVADOC_DEPLOY_KEY }}
           git-config-name: github-actions[bot]
           git-config-email: 41898282+github-actions[bot]@users.noreply.github.com
