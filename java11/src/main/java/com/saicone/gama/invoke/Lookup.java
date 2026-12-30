@@ -1298,6 +1298,7 @@ public final class Lookup {
          * Invokes the method represented by this AMethod.
          *
          * @return the result of invoking the method
+         * @param <T> the expected return type of the method
          * @throws RuntimeException if the method cannot be invoked or if an exception occurs during invocation
          */
         @UnknownNullability
@@ -1308,7 +1309,9 @@ public final class Lookup {
         /**
          * Invokes the method represented by this AMethod, using the specified instance if the method is not static.
          *
-         * @return the result of invoking the method
+         * @param instance the instance to invoke the method on, or null if the method is static
+         * @return         the result of invoking the method
+         * @param <T> the expected return type of the method
          * @throws RuntimeException if the method cannot be invoked or if an exception occurs during invocation
          */
         @UnknownNullability
@@ -1559,6 +1562,7 @@ public final class Lookup {
          * Retrieves the value of the field represented by this AField.
          *
          * @return the value of the field
+         * @param <T> the expected type of the field value
          * @throws RuntimeException if the field cannot be accessed or if an exception occurs during access
          */
         @UnknownNullability
@@ -1571,6 +1575,7 @@ public final class Lookup {
          *
          * @param instance the instance from which to retrieve the field value
          * @return         the value of the field
+         * @param <T> the expected type of the field value
          * @throws RuntimeException if the field cannot be accessed or if an exception occurs during access
          */
         @UnknownNullability
@@ -1672,6 +1677,7 @@ public final class Lookup {
          * Using the getter method handle to access the field value.
          *
          * @return the value of the field
+         * @param <T> the expected type of the field value
          * @throws RuntimeException if the field cannot be accessed or if an exception occurs during access
          */
         @UnknownNullability
@@ -1689,6 +1695,7 @@ public final class Lookup {
          *
          * @param instance the instance from which to retrieve the field value
          * @return         the value of the field
+         * @param <T> the expected type of the field value
          * @throws RuntimeException if the field cannot be accessed or if an exception occurs during access
          */
         @UnknownNullability
