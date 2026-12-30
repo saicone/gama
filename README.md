@@ -39,7 +39,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.saicone:gama:1.0.3'
+    implementation 'com.saicone:gama:1.0.4'
 }
 ```
 
@@ -51,7 +51,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.saicone:gama:1.0.3")
+    implementation("com.saicone:gama:1.0.4")
 }
 ```
 
@@ -62,7 +62,7 @@ pom.xml
     <dependency>
         <groupId>com.saicone</groupId>
         <artifactId>gama</artifactId>
-        <version>1.0.3</version>
+        <version>1.0.4</version>
         <scope>compile</scope>
     </dependency>
 </dependencies>
